@@ -3,7 +3,7 @@ function [IRF_mat,IRF_weighting,IRF_quantiles]=get_empirical_IRFs(IRF_length,par
 % Estimates the IRFs to a goverment spending shock following
 % Blanchard/Perotti (2002), employing a residual bootstrap to derive the
 % confidence bands; as in Blanchard/Perotti, the confidence bands are
-% symmetric around the mean response, assuming a normal distribution. Alternatively, the 
+% symmetric around the mean response, assuming a normal distribution. Alternatively, the
 % respective quantiles of the distribution can be used. In principle, one
 % may additionally use a bias correction (e.g. Kilian (1998)).
 % Unstable draws are discarded in the bootstrapping.
@@ -15,8 +15,8 @@ function [IRF_mat,IRF_weighting,IRF_quantiles]=get_empirical_IRFs(IRF_length,par
 %                                               0: use quantiles
 % Outputs:
 %   IRF_mat             [nperiods by nvars]  matrix of empirical IRFs
-%   IRF_weighting       [nperiods*nvars by nperiods*nvars]     matrix of weights for IRF matching 
-%                                                               (a matrix with the inverse of the 
+%   IRF_weighting       [nperiods*nvars by nperiods*nvars]     matrix of weights for IRF matching
+%                                                               (a matrix with the inverse of the
 %                                                               variances of the IRFS on the diagonal)
 %   IRF_quantiles       [nvars by nperiods by 2]  IRF quantiles from bootstrapping
 %
@@ -144,7 +144,7 @@ for boot_iter=1:nbootstraps
         for jj=number_of_lags+1:T+number_of_lags %recursively generate new time series
             ylagvectemp=generatedseries(jj-number_of_lags:jj-1,:); %stack endogenous variables in format compatible with matrix multiplication
             ylagvectemp=ylagvectemp(number_of_lags:-1:1,:); %reverse order for vectorization
-            ylagvector=vec(ylagvectemp');     
+            ylagvector=vec(ylagvectemp');
             generatedseries(jj,:) = determmatrix(:,jj-number_of_lags)'*betta_OLS(:,1:constant_dummy+trend_dummy)' + (betta_OLS(:,1+constant_dummy+trend_dummy:end)*ylagvector)'+ bootresids(jj-number_of_lags,:);
         end
         % construct lagged regressor matrix
@@ -192,7 +192,7 @@ if parametric_dummy
     IRF_quantiles(:,:,1)=IRFs_point-1.96*IRF_std;
     IRF_quantiles(:,:,2)=IRFs_point+1.96*IRF_std;
 else
-    IRF_quantiles = quantile(IRFs(1:nvars,:,:),[0.025 0.975],3);    
+    IRF_quantiles = quantile(IRFs(1:nvars,:,:),[0.025 0.975],3);
 end
 
 % plot results, measured in percent of GDP
@@ -214,4 +214,3 @@ ylim([-1 2.5])
 if nargout>2
     IRF_quantiles=[IRF_quantiles([G_pos, Y_pos],:,:)];
 end
-
